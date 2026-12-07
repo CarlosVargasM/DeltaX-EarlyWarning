@@ -1,0 +1,35 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: python -m unittest discover -s tests -v
+      - run: node --test tests/engine.test.mjs
+      - name: Chromium interface and captures
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          python -m http.server 3000 --bind 127.0.0.1 --directory web &
+          curl --fail --retry 10 --retry-connrefused --silent http://127.0.0.1:3000/ >/dev/null
+          python tests/browser_panel.py http://127.0.0.1:3000/ build/screenshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panel-demo-capturas
+          path: build/screenshots/*.png
+          if-no-files-found: error

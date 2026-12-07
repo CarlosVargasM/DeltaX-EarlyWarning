@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DeltaX · Early Warning</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./app.mjs"></script>
+  <body>
+    <header>
+      <a class="brand" href="#top"
+        ><span class="mark" aria-hidden="true">Δ</span
+        ><span
+          >Delta<span class="yellow">X</span><small>EARLY WARNING</small></span
+        ></a
+      >
+      <nav aria-label="Panel">
+        <a href="#top" data-t="overview"></a
+        ><a href="#thresholds" data-t="thresholds"></a
+        ><a href="#alerts" data-t="alerts"></a>
+      </nav>
+      <button id="language" type="button">EN</button>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div>
+          <div class="kicker">
+            <span class="dot"></span><span data-t="demo"></span>
+          </div>
+          <h1 data-t="title"></h1>
+          <p data-t="intro"></p>
+        </div>
+        <a href="#thresholds" class="primary" data-t="configure"></a>
+      </section>
+      <section class="summary" aria-label="Indicadores" id="summary"></section>
+      <div class="grid">
+        <section class="panel activity">
+          <div class="section-head">
+            <div>
+              <h2 data-t="activity"></h2>
+              <p data-t="chartDescription"></p>
+            </div>
+            <span class="chart-key"
+              ><span class="dot"></span><span data-t="triggered"></span
+            ></span>
+          </div>
+          <div id="chart"></div>
+        </section>
+        <section class="panel" id="thresholds">
+          <h2 data-t="thresholds"></h2>
+          <p data-t="rulesHelp"></p>
+          <form id="rules"></form>
+        </section>
+      </div>
+      <section class="panel log" id="alerts">
+        <div class="section-head">
+          <div>
+            <h2 data-t="history"></h2>
+            <p data-t="historyHelp"></p>
+          </div>
+          <button id="export" type="button" data-t="export"></button>
+        </div>
+        <form id="filters" class="filters">
+          <label
+            ><span data-t="source"></span
+            ><select name="source" id="source"></select
+          ></label>
+          <label
+            ><span data-t="from"></span><input type="date" name="from"
+          /></label>
+          <label
+            ><span data-t="to"></span><input type="date" name="to"
+          /></label>
+          <label
+            ><span data-t="status"></span
+            ><select name="status" id="status"></select
+          ></label>
+          <button type="reset" data-t="reset"></button>
+        </form>
+        <p id="results" role="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="columns"></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>
+        <span>DeltaX · Early Warning</span><span data-t="map"></span>
+      </footer>
+    </main>
+  </body>
+</html>
